@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/library", "src-tauri"]
+
+# 시험에서는 unwrap 을 써도 된다(clippy.toml)
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+wildcard_imports = "deny"
+
+# 개발 빌드: 우리 코드는 줄 번호만, 의존 꾸러미는 디버그 정보 없이(target 폴더 크기와 빌드 시간을 줄인다)
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

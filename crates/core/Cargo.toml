@@ -1,0 +1,20 @@
+[package]
+name = "scriptura-core"
+version = "1.0.10"
+edition = "2021"
+license = "MIT"
+description = "Scriptura 코어: 성구 주소, 책 별칭 표, 성구 해석"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+ts-rs = { version = "12", optional = true }
+
+[features]
+# 화면의 형(src/types.ts)을 만든다. 시험에서만 켠다
+bindings = ["dep:ts-rs"]
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
