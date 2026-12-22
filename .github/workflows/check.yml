@@ -1,0 +1,45 @@
+# 올린 코드 검사. Windows 는 npm run check 전부, macOS 와 Linux 는 Rust 쪽(Windows 에만 묶이는 코드가 없는지 본다).
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Linux 의 화면 라이브러리
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - uses: Swatinem/rust-cache@v2
+      # tauri::generate_context! 가 화면 빌드(dist)를 읽는다
+      - run: npm run build
+      - name: 모두 검사
+        if: runner.os == 'Windows'
+        run: npm run check
+      - name: Rust 검사
+        if: runner.os != 'Windows'
+        run: |
+          cargo clippy --workspace --all-targets --all-features -- -D warnings
+          cargo test --workspace --all-features

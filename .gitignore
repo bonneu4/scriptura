@@ -1,0 +1,7 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+*.log
+# 자료(중간 형식, 릴리스에 첨부하는 공개용 묶음). 저장소에는 넣지 않는다.
+data/

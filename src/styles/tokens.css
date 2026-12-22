@@ -1,0 +1,244 @@
+/* 디자인 토큰 — 「요정의 서고」. 색, 글꼴, 크기, 모양, 장식은 여기 토큰만 쓴다.
+   밝기는 prefs.ts 가 :root 의 data-theme(light | sepia | dark)로 정한다(자동이면 시스템을 따른다).
+   위 막대는 짙은 에메랄드 가죽(--leather), 작업 화면은 양피지(--page), 강조는 에메랄드(--accent)와 금빛(--gold). */
+
+:root {
+  --font-ui: 'Pretendard Variable', Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-serif: 'MaruBuri', 'Batang', 'AppleMyungjo', 'Noto Serif KR', serif;
+  --font-read: var(--font-ui);
+  --font-grc: 'Gentium Plus', 'Times New Roman', serif;
+  --font-hbo: 'Noto Serif Hebrew', 'Times New Roman', serif;
+
+  --scale: 1;
+  --ui-size: calc(14px * var(--scale));
+  --read-size: calc(18px * var(--scale));
+  --read-leading: 1.85;
+  --measure: 36; /* 한 줄 글자 수. 폭은 calc(var(--measure) * var(--read-size)) */
+
+  /* 모서리: 카드·장식은 거의 각지게, 단추·칸은 조금 둥글게 */
+  --r-xs: 2px;
+  --r-s: 4px;
+  --r-m: 6px;
+  --r-l: 6px;
+  --r-xl: 10px;
+  --r-pill: 999px;
+  /* 간격 단계(padding, margin, gap) */
+  --sp-1: 2px; --sp-2: 4px; --sp-3: 6px; --sp-4: 8px; --sp-5: 10px; --sp-6: 12px; --sp-7: 14px; --sp-8: 16px;
+  --sp-9: 20px; --sp-10: 24px; --sp-11: 28px; --sp-12: 32px; --sp-13: 40px; --sp-14: 48px; --sp-15: 56px;
+  /* 글자 크기 단계(둘레 글자에 곱한다). 본문은 --read-size 에 곱한다 */
+  --fs-2xs: .72em; --fs-xs: .82em; --fs-s: .9em; --fs-m: .95em; --fs-base: 1em; --fs-l: 1.08em; --fs-xl: 1.25em; --fs-2xl: 1.6em; --fs-3xl: 1.85em;
+  /* 부모 글자에 곱하는 크기: 장식 첫 글자, 절 번호 위첨자, 역본 표시 */
+  --fs-drop: 2.2em; --fs-sup: .62em;
+  /* 명조 제목의 좁힌 자간(영어 화면은 좁히지 않는다) */
+  --ls-title: -0.01em; --ls-title-l: -0.015em;
+  /* 아이콘 크기 */
+  --ic-xs: 13px; --ic-s: 14px; --ic-m: 16px; --ic-l: 18px; --ic-tb: 20px; --ic-xl: 24px;
+  /* 단추·입력 칸 높이 */
+  --h-2xs: 20px; --h-xs: 24px; --h-s: 28px; --h-m: 32px; --h-l: 36px; --h-xl: 42px; --h-2xl: 48px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 120ms;
+  --t: 180ms;
+
+  /* 위 막대와 칸 머리의 높이, 검색 칸·연구 칸의 처음 폭(끌어서 바꾼다: shell.ts) */
+  --top-h: 46px;
+  --bar-h: 46px;
+  --list-w: 380px;
+  --panel-w: 400px;
+  /* 창 단추(ui/winctl.ts): 단추 셋의 폭, 닫기를 가리킬 때 색(Windows 닫기 단추와 같은 빨강) */
+  --wc-w: 44px;
+  --winctl-w: calc(var(--wc-w) * 3);
+  --win-close: #c42b1c;
+  --win-close-ink: #ffffff;
+  --knob: #ffffff;
+
+  /* 장식(금빛으로 칠하는 마스크) */
+  --orn-rule: url('../assets/orn/rule.png');
+  --orn-wreath: url('../assets/orn/wreath.png');
+  /* 성경 칸의 덩굴 테두리: 그림 한 장을 덩굴이 끊기는 자리에서 넷으로 나눈 것(bible.css 의 .vine) */
+  --vine-tl: url('../assets/orn/vine-tl.png'); --vine-tr: url('../assets/orn/vine-tr.png');
+  --vine-bl: url('../assets/orn/vine-bl.png'); --vine-br: url('../assets/orn/vine-br.png');
+  /* 그 사이를 잇는 두 줄(그림의 선을 재서 같은 모양으로 그렸다) */
+  --line-t: url('../assets/orn/line-t.png'); --line-b: url('../assets/orn/line-b.png');
+  --line-l: url('../assets/orn/line-l.png'); --line-r: url('../assets/orn/line-r.png');
+  --orn-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c3 4 6 6 6 11a6 6 0 0 1-12 0c0-5 3-7 6-11z'/%3E%3C/svg%3E");
+  --orn-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M13 0l4 5-4 5-4-5z'/%3E%3Cpath d='M0 5h7M19 5h7' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+
+  /* 밝게 — 아침의 양피지 */
+  --canvas: #efe9d4;
+  --page: #f6f2e3;
+  --raised: #fbf8ee;
+  --sunken: #ebe4cc;
+  --line: #e2d8b8;
+  --line-2: #cfc08f;
+  --gold-line: rgb(160 122 34 / .35);
+  --ink: #1a2e25;
+  --ink-2: #3e4f45;
+  /* 글 색은 네 바탕(page, canvas, raised, sunken) 모두에서 4.5:1 이상(AA) */
+  --muted: #555f51;
+  --faint: #646758;
+  --accent: #1d6b4e;
+  --accent-hover: #175a41;
+  --accent-ink: #f6f2e3;
+  --accent-soft: rgb(29 107 78 / .09);
+  --accent-line: rgb(29 107 78 / .32);
+  --gold: #946f17;
+  /* 금빛 글(번호, 작은 머리). 장식·틀은 --gold */
+  --gold-ink: #7f5f14;
+  --gold-2: #d8b860;
+  /* 식물 장식에 칠하는 금빛 결 */
+  --gild: linear-gradient(125deg, #8f6a14, #b08a34 24%, #8a6614 48%, #b8913a 72%, #8f6a14);
+  --gold-soft: rgb(160 122 34 / .12);
+  --mark: rgb(216 184 96 / .22);
+  --mark-line: #a07a22;
+  --find: rgb(216 184 96 / .5);
+  --ok: #256640;
+  --bad: #a3261e;
+  --bad-soft: rgb(163 38 30 / .08);
+  --hover: rgb(40 60 30 / .055);
+  --press: rgb(40 60 30 / .09);
+  --scrim: rgb(20 30 20 / .32);
+  --shadow-1: 0 1px 2px rgb(60 50 20 / .06), 0 0 0 1px var(--gold-line);
+  --shadow-2: 0 8px 24px -6px rgb(40 50 30 / .22), 0 0 0 1px var(--gold-line);
+  --shadow-3: 0 18px 44px -14px rgb(40 50 30 / .38), 0 0 0 1px var(--gold-line);
+  /* 밝기와 상관없는 그림자: 주 단추, 스위치 손잡이 */
+  --shadow-btn: 0 2px 6px -2px rgb(20 40 30 / .35);
+  --shadow-knob: 0 1px 2px rgb(0 0 0 / .25);
+  /* 서재 표지(가죽 색 --c 위에 그린다, 밝기와 상관없다) */
+  --cover-spine: linear-gradient(90deg, rgb(0 0 0 / .35), rgb(0 0 0 / .05) 9px, rgb(255 255 255 / .06) 11px, transparent 16px);
+  --cover-shadow: inset 0 0 0 1px rgb(255 230 160 / .1), 2px 3px 6px -1px rgb(20 15 5 / .45);
+  --cover-rule: rgb(240 210 140 / .35);
+  --cover-frame: rgb(232 200 120 / .55);
+  --cover-frame-2: rgb(232 200 120 / .25);
+  --cover-text-shadow: 0 1px 0 rgb(0 0 0 / .35);
+  /* 위 막대 가죽 */
+  --leather: #133528;
+  --leather-2: #1b4535;
+  --leather-ink: #efe8d2;
+  --leather-muted: #b0bfac;
+  --leather-gold: #d8b860;
+  --leather-line: rgb(216 184 96 / .3);
+  --leather-well: rgb(0 0 0 / .18);
+  --leather-hover: rgb(255 240 200 / .06);
+  /* 떠 있는 막대·알림 */
+  --pill-dark: #133528;
+  --pill-ink: #efe8d2;
+  --pill-ok: #8fd1a2;
+  --pill-bad: #ffab9f;
+  /* 서재 책 표지 색(선반마다 하나. 이름은 i18n/values.ts 의 HUE) */
+  --cover-ink: #f0dc9c;
+  --cover-umber: #5a3b22;
+  --cover-navy: #1e3150;
+  --cover-emerald: #1d5a44;
+  --cover-wine: #5b2232;
+  --cover-plum: #45284f;
+  --cover-slate: #33403f;
+  --ledge-a: #9a7a34;
+  --ledge-b: #5e4518;
+  /* 설정의 밝기 견본(밝기마다 위 막대 · 쪽 · 강조) */
+  --sw-light-1: #133528; --sw-light-2: #f6f2e3; --sw-light-3: #1d6b4e;
+  --sw-sepia-1: #1d3426; --sw-sepia-2: #f1e3bf; --sw-sepia-3: #215a41;
+  --sw-dark-1: #0a1713; --sw-dark-2: #10211b; --sw-dark-3: #6fd1a2;
+  color-scheme: light;
+}
+
+/* 영어 화면: 마루 부리의 로마자는 반듯하지 않아 Source Serif 4 를 쓴다 */
+:root:lang(en) {
+  --font-serif: 'Source Serif 4', 'MaruBuri', 'Batang', 'AppleMyungjo', 'Noto Serif KR', serif;
+  --ls-title: 0; --ls-title-l: 0;
+}
+
+:root[data-read-font='serif'] { --font-read: var(--font-serif); --read-leading: 1.9; }
+
+:root[data-theme='sepia'] {
+  --canvas: #eadab0;
+  --page: #f1e3bf;
+  --raised: #f7ecd0;
+  --sunken: #e6d4a6;
+  --line: #dcc895;
+  --line-2: #c8ad6c;
+  --gold-line: rgb(140 101 25 / .38);
+  --ink: #2e2415;
+  --ink-2: #534430;
+  --muted: #625138;
+  --faint: #685b42;
+  --accent: #215a41;
+  --accent-hover: #1a4a35;
+  --accent-ink: #f6ead0;
+  --accent-soft: rgb(33 90 65 / .1);
+  --accent-line: rgb(33 90 65 / .34);
+  --gold: #845e14;
+  --gold-ink: #775512;
+  --gold-2: #d6b15a;
+  --gild: linear-gradient(125deg, #7d5813, #a37b2c 24%, #7a5612 48%, #a98130 72%, #7d5813);
+  --gold-soft: rgb(140 101 25 / .14);
+  --mark: rgb(196 150 60 / .26);
+  --mark-line: #8c6519;
+  --find: rgb(196 150 60 / .5);
+  --hover: rgb(80 55 20 / .07);
+  --press: rgb(80 55 20 / .11);
+  --shadow-1: 0 1px 2px rgb(70 50 20 / .08), 0 0 0 1px var(--gold-line);
+  --shadow-2: 0 8px 24px -6px rgb(70 50 20 / .26), 0 0 0 1px var(--gold-line);
+  --shadow-3: 0 18px 44px -14px rgb(70 50 20 / .42), 0 0 0 1px var(--gold-line);
+  --leather: #1d3426;
+  --leather-2: #284634;
+  --leather-ink: #f1e6c8;
+  --leather-muted: #bcbc9c;
+  --leather-gold: #d6b15a;
+  --pill-dark: #1d3426;
+  --pill-ink: #f1e6c8;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0d1b16;
+  --page: #10211b;
+  --raised: #152a22;
+  --sunken: #0c1813;
+  --line: #20362c;
+  --line-2: #2f4a3c;
+  --gold-line: rgb(217 182 92 / .26);
+  --ink: #ebe3cb;
+  --ink-2: #c6c0a9;
+  --muted: #9aa18c;
+  --faint: #868f82;
+  --accent: #6fd1a2;
+  --accent-hover: #8adcb4;
+  --accent-ink: #0b1712;
+  --accent-soft: rgb(111 209 162 / .1);
+  --accent-line: rgb(111 209 162 / .34);
+  --gold: #d9b65c;
+  --gold-ink: #d9b65c;
+  --gold-2: #f0d58a;
+  --gild: linear-gradient(125deg, #c9a24a, #f0d58a 24%, #c39a42 48%, #f3dda0 72%, #c9a24a);
+  --gold-soft: rgb(217 182 92 / .12);
+  --mark: rgb(217 182 92 / .13);
+  --mark-line: #b8963f;
+  --find: rgb(217 182 92 / .34);
+  --ok: #7cc48c;
+  --bad: #ff9b8f;
+  --bad-soft: rgb(255 155 143 / .1);
+  --hover: rgb(240 230 200 / .05);
+  --press: rgb(240 230 200 / .085);
+  --scrim: rgb(0 0 0 / .55);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .3), 0 0 0 1px var(--gold-line);
+  --shadow-2: 0 10px 28px -6px rgb(0 0 0 / .6), 0 0 0 1px var(--gold-line);
+  --shadow-3: 0 24px 60px -20px rgb(0 0 0 / .8), 0 0 0 1px var(--gold-line);
+  --leather: #0a1713;
+  --leather-2: #11241d;
+  --leather-ink: #ece3c9;
+  --leather-muted: #98a594;
+  --leather-gold: #e2c06a;
+  --leather-line: rgb(217 182 92 / .24);
+  --pill-dark: #1b3a2e;
+  --pill-ink: #ece3c9;
+  --cover-umber: #3f2a18;
+  --cover-navy: #16243b;
+  --cover-emerald: #154233;
+  --cover-wine: #431a26;
+  --cover-plum: #321d3a;
+  --cover-slate: #242e2d;
+  --ledge-a: #7a6026;
+  --ledge-b: #33250c;
+  --knob: #ebe3cb;
+  color-scheme: dark;
+}
