@@ -1,0 +1,26 @@
+{
+  "books": [
+    { "num": 1, "code": "GEN", "ko_abbr": "창", "ko_name": "창세기", "en_name": "Genesis", "en_abbr": "Gen", "chapters": 50 },
+    { "num": 2, "code": "EXO", "ko_abbr": "출", "ko_name": "출애굽기", "en_name": "Exodus", "en_abbr": "Exod", "chapters": 40 },
+    { "num": 19, "code": "PSA", "ko_abbr": "시", "ko_name": "시편", "en_name": "Psalms", "en_abbr": "Ps", "chapters": 150 },
+    { "num": 43, "code": "JHN", "ko_abbr": "요", "ko_name": "요한복음", "en_name": "John", "en_abbr": "John", "chapters": 21 },
+    { "num": 46, "code": "1CO", "ko_abbr": "고전", "ko_name": "고린도전서", "en_name": "1 Corinthians", "en_abbr": "1Cor", "chapters": 16 },
+    { "num": 66, "code": "REV", "ko_abbr": "계", "ko_name": "요한계시록", "en_name": "Revelation", "en_abbr": "Rev", "chapters": 22 }
+  ],
+  "spans": [
+    { "from": 43003016, "to": 43003016, "ko": "요 3:16", "en": "John 3:16" },
+    { "from": 43003016, "to": 43003018, "ko": "요 3:16-18", "en": "John 3:16-18" },
+    { "from": 43003016, "to": 43004002, "ko": "요 3:16-4:2", "en": "John 3:16-4:2" },
+    { "from": 46013004, "to": 46013007, "ko": "고전 13:4-7", "en": "1 Cor 13:4-7" },
+    { "from": 19119176, "to": 19119176, "ko": "시 119:176", "en": "Ps 119:176" }
+  ],
+  "chapters": [
+    { "book": 43, "chapter": 3, "ko": "요한복음 3장", "en": "John 3" },
+    { "book": 19, "chapter": 23, "ko": "시편 23편", "en": "Psalm 23" },
+    { "book": 46, "chapter": 13, "ko": "고린도전서 13장", "en": "1 Corinthians 13" }
+  ],
+  "strong": {
+    "good": ["H1", "G26", "H7225", "H1254A", "G5624Z"],
+    "bad": ["", "H", "HA", "7225", "X26", "g26", "H0", "H07225", "H0A", "H1254a", "H1254AB", " H1", "H1 ", "H12.5", "hb7225"]
+  }
+}

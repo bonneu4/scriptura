@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scriptura</title>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar" id="topbar"></header>
+
+      <aside class="listpane" id="listpane" hidden>
+        <div class="splitter list-grip" id="list-grip" role="separator" aria-orientation="vertical" tabindex="0"></div>
+        <div class="colhead" id="list-head"></div>
+        <div class="scroll" id="list-scroll"><div class="search-page" id="search-body"></div></div>
+        <div class="list-sel" id="list-sel" role="toolbar" hidden></div>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="view" id="view-bible" data-view="bible">
+          <header class="bar" id="bible-bar"></header>
+          <div class="scroll" id="bible-scroll"><div class="reader" id="reader"></div></div>
+          <div class="vines" aria-hidden="true"><div class="vine"></div><i class="vl-t"></i><i class="vl-b"></i><i class="vl-l"></i><i class="vl-r"></i></div>
+        </section>
+        <section class="view" id="view-notes" data-view="notes" hidden></section>
+        <section class="view" id="view-collect" data-view="collect" hidden></section>
+        <section class="view" id="view-shelf" data-view="shelf" hidden></section>
+        <section class="view" id="view-settings" data-view="settings" hidden></section>
+      </main>
+
+      <aside class="panel" id="panel">
+        <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
+        <div class="p-head" id="p-head"></div>
+        <div class="p-body" id="p-body"></div>
+      </aside>
+      <aside class="panel panel2" id="panel2" hidden>
+        <div class="p-head" id="p-head2"></div>
+        <div class="p-body" id="p-body2"></div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

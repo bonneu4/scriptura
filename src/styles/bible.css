@@ -1,0 +1,228 @@
+/* 성경 보기: 도구 막대, 본문, 절 고르기, 여백 표시, 이동 판, 역본 고르기, 크게 보기 */
+
+/* ── 도구 막대 ── */
+.passage { font-family: var(--font-serif); font-size: var(--fs-l); font-weight: 700; color: var(--ink); height: var(--h-l); padding: 0 var(--sp-4) 0 var(--sp-5); letter-spacing: var(--ls-title); }
+.passage .chev, .versions .chev { color: var(--muted); width: 15px; height: 15px; }
+.versions { font-weight: 500; max-width: 340px; }
+.versions .btn-t { overflow: hidden; text-overflow: ellipsis; }
+.hitnav {
+  display: inline-flex; align-items: center; gap: 1px; height: var(--h-m); padding: 0 var(--sp-1); margin-right: var(--sp-3);
+  border-radius: var(--r-m); background: var(--gold-soft); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.hit-l { display: inline-flex; align-items: center; gap: var(--sp-3); border: 0; background: none; padding: 0 var(--sp-3); font-size: var(--fs-s); white-space: nowrap; max-width: 260px; overflow: hidden; }
+.hit-l .i { width: var(--ic-s); height: var(--ic-s); color: var(--gold-ink); }
+.hit-l b { font-variant-numeric: tabular-nums; }
+
+/* ── 덩굴 테두리 ──
+   치수는 원본 그림의 점이고 --u 는 화면에서 한 점의 크기다(그림을 찌그러뜨리지 않는다).
+   모서리 그림 넷 사이를 두 줄(line-*.png, tools/vine-lines.mjs)로 잇는다. 줄 그림은 모서리 그림과 폭·높이, 가장자리가 같아야
+   화면 픽셀에 똑같이 맞춰져 이음 자리에서 꺾이지 않는다. 상자도 .vine 과 같게 해(금빛이 이어지게) 빈 구간만 남기고 잘라 낸다 */
+#view-bible { container-type: size; }
+#bible-bar { border-bottom: 0; }
+#view-bible > * { --u: clamp(.34px, min(calc((100cqh - var(--bar-h)) / 1480), calc(100cqw / 1160)), .62px); }
+.vines { position: absolute; inset: var(--bar-h) 6px 0; z-index: 4; pointer-events: none; }
+.vine {
+  position: absolute; inset: 0; background: var(--gild);
+  mask:
+    var(--vine-tl) left top / calc(442 * var(--u)) auto no-repeat, var(--vine-tr) right top / calc(458 * var(--u)) auto no-repeat,
+    var(--vine-bl) left bottom / calc(441 * var(--u)) auto no-repeat, var(--vine-br) right bottom / calc(459 * var(--u)) auto no-repeat;
+}
+.vines > i { position: absolute; inset: 0; background: var(--gild); }
+.vl-t { mask: var(--line-t) left calc(442 * var(--u)) top / calc(6400 * var(--u)) auto repeat-x; clip-path: inset(0 calc(457 * var(--u)) 50% calc(441 * var(--u))); }
+.vl-b { mask: var(--line-b) left calc(441 * var(--u)) bottom / calc(6400 * var(--u)) auto repeat-x; clip-path: inset(50% calc(458 * var(--u)) 0 calc(440 * var(--u))); }
+.vl-l { mask: var(--line-l) left top calc(681 * var(--u)) / calc(442 * var(--u)) auto repeat-y; clip-path: inset(calc(680 * var(--u)) 50% calc(620 * var(--u)) 0); }
+.vl-r { mask: var(--line-r) right top calc(859 * var(--u)) / calc(458 * var(--u)) auto repeat-y; clip-path: inset(calc(858 * var(--u)) 0 calc(442 * var(--u)) 50%); }
+/* 스크롤한 글은 위아래 덩굴에 닿기 전에 옅어진다 */
+#bible-scroll { mask-image: linear-gradient(transparent calc(84 * var(--u)), black calc(84 * var(--u) + 32px), black calc(100% - 62 * var(--u) - 50px), transparent calc(100% - 62 * var(--u) - 4px)); }
+
+/* ── 본문 ── */
+/* 왼쪽 여백은 절 번호 칸(세 자리, 글자 크기를 따라 넓어진다)이 덩굴 안쪽에 들도록:
+   덩굴이 안으로 뻗은 데까지(약 124점) + 세 자리 번호(글자 크기의 약 1.5배) + 번호와 본문 사이(22px, .vn 자리에서) */
+.reader {
+  max-width: calc(var(--measure) * var(--read-size)); margin: 0 auto; box-sizing: content-box;
+  padding: calc(84 * var(--u) + 34px) calc(124 * var(--u) + var(--sp-4)) 160px calc(124 * var(--u) + var(--ui-size) * 1.5 + 22px);
+  font-family: var(--font-read); font-size: var(--read-size); line-height: var(--read-leading); color: var(--ink);
+}
+/* 장 머리: 화환으로 감싼 장 번호, 잎가지 구분선 */
+.ch-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0 0 var(--sp-10); font-family: var(--font-ui); }
+.ch-book { font-family: var(--font-serif); font-size: calc(var(--ui-size) * .94); font-weight: 600; letter-spacing: .3em; color: var(--gold-ink); padding-left: .3em; }
+.ch-num {
+  position: relative; width: calc(var(--read-size) * 9); height: calc(var(--read-size) * 9); margin-top: var(--sp-2); display: grid; place-items: center;
+  font-family: var(--font-serif); font-size: calc(var(--read-size) * 2.4); line-height: 1; font-weight: 700; color: var(--accent);
+  background: radial-gradient(circle, var(--accent-soft), transparent 54%);
+}
+.ch-num::before { content: ''; position: absolute; inset: 0; background: var(--gild); mask: var(--orn-wreath) center / contain no-repeat; }
+/* 세 자리 장(시편)은 화환 안에 들게 작게 */
+.ch-num.long { font-size: calc(var(--read-size) * 1.75); }
+.ch-meta { width: 100%; font-size: calc(var(--ui-size) * .88); color: var(--muted); }
+.ch-meta::before { content: ''; display: block; width: 380px; max-width: 100%; aspect-ratio: 675 / 54; margin: var(--sp-5) auto var(--sp-4); background: var(--gild); mask: var(--orn-rule) center / contain no-repeat; }
+
+.vs { position: relative; }
+.v {
+  position: relative; display: flex; align-items: baseline; padding: var(--sp-1) var(--sp-7); margin: 0 calc(-1 * var(--sp-7)); border-radius: var(--r-s);
+  cursor: default; transition: background var(--t-fast);
+}
+.v:hover { background: color-mix(in srgb, var(--hover) 65%, transparent); }
+.vn {
+  position: absolute; left: -38px; top: calc(var(--read-size) * .5); width: 30px; padding: 0; border: 0; background: none;
+  text-align: right; font-family: var(--font-serif); font-size: calc(var(--ui-size) * .84); font-weight: 700; line-height: 1;
+  color: var(--gold-ink); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.vn:hover { color: var(--accent); }
+/* 장의 첫 글자를 크게(장식 사본): 절마다 줄로 볼 때, 역본 하나일 때만 */
+.vs:not(.parallel, .flow, .interlinear) > .v:first-of-type .cell::first-letter {
+  float: left; font-family: var(--font-serif); font-size: var(--fs-drop); line-height: 1; padding: var(--sp-2) var(--sp-3) 0 0; color: var(--accent); font-weight: 700; text-shadow: 1px 1px 0 var(--gold-line);
+}
+.cells { flex: 1; min-width: 0; }
+.cell .body { overflow-wrap: anywhere; }
+.v.sel { background: var(--mark); }
+.v.sel .vn { color: var(--accent); }
+.v.sel::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--mark-line); }
+.v.sel + .v.sel { border-top-left-radius: 0; border-top-right-radius: 0; }
+.v.sel:has(+ .v.sel) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.v.sel + .v.sel::before { top: 0; }
+.v.sel:has(+ .v.sel)::before { bottom: 0; }
+
+/* 여백 표시 */
+.gut { white-space: nowrap; }
+/* 줄이 꽉 차면 아이콘만 넘어가지 않고 마지막 글자와 함께 넘어가게 잇는다(WORD JOINER) */
+.gut::before { content: '\2060'; }
+.gut .g { width: 20px; height: 20px; padding: 0; vertical-align: middle; border-radius: var(--r-s); }
+.gut .g .i { width: var(--ic-s); height: var(--ic-s); }
+.gut .g.nt { color: var(--accent); }
+
+/* 대조(줄로) */
+.parallel .v { padding-top: var(--sp-5); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); border-radius: 0; }
+.parallel .v.sel { border-radius: 0; }
+.parallel .vn { top: calc(10px + var(--read-size) * .5); }
+.parallel .cell { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); align-items: baseline; }
+.parallel:not(.cols) .cell + .cell { margin-top: var(--sp-2); }
+.parallel .tag { font-family: var(--font-ui); font-size: calc(var(--ui-size) * .8); font-weight: 650; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: var(--sp-4); }
+/* 대조(칸으로). 머리 줄 여백은 .v와 맞춤 */
+.cols .cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp-11); }
+.cols .cell { display: block; }
+.cols-head {
+  position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp-11);
+  margin: 0 calc(-1 * var(--sp-7)); padding: var(--sp-4) var(--sp-7); background: var(--page); border-bottom: 1px solid var(--line-2);
+  font-family: var(--font-ui); font-size: calc(var(--ui-size) * .88); font-weight: 650; color: var(--muted);
+}
+.reader:has(.vs.cols) { max-width: calc(var(--measure) * var(--read-size) * 1.75); }
+/* 이어 읽기 */
+.flow .para { margin: 0 0 .9em; text-indent: 0; }
+.flow .v { display: inline; padding: 1px var(--sp-1); margin: 0; border-radius: var(--r-s); }
+.flow .v::before { display: none; }
+.flow .cells, .flow .cell, .flow .body { display: inline; }
+.flow .vn { position: static; display: inline; vertical-align: super; font-size: calc(var(--ui-size) * .7); margin-right: var(--sp-2); color: var(--gold-ink); }
+
+/* 원어 보기(인터리니어) */
+.wds { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.wd {
+  display: inline-flex; flex-direction: column; align-items: center; border: 1px solid transparent; border-radius: var(--r-m);
+  padding: var(--sp-2) var(--sp-3) var(--sp-2); background: none; line-height: 1.25; transition: background var(--t-fast), border-color var(--t-fast);
+}
+.wd:hover { border-color: var(--line); background: var(--raised); }
+.wd-w { font-size: var(--fs-l); }
+.wd-g { font-family: var(--font-ui); font-size: calc(var(--ui-size) * .84); color: var(--ink-2); margin-top: var(--sp-1); }
+.wd-m { font-family: var(--font-ui); font-size: calc(var(--ui-size) * .7); color: var(--faint); font-variant-numeric: tabular-nums; }
+.wd-w + .wd-m { margin-top: var(--sp-1); }
+.wd-mark { align-self: flex-start; color: var(--muted); padding: var(--sp-2) var(--sp-2); }
+.alt-only { opacity: .6; }
+.alt-only .wd-w, .alt-only.w, .uw.alt-only { text-decoration: underline dotted; }
+.interlinear .cell + .cell { margin-top: var(--sp-4); }
+
+/* 다음 장 */
+.next-row { margin-top: var(--sp-15); }
+.next-ch {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; padding: var(--sp-7) var(--sp-9); border-radius: var(--r-s);
+  border: 0; box-shadow: 0 0 0 1px var(--gold-line); background: var(--accent-soft); font-family: var(--font-ui); color: var(--ink-2); text-align: left;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.next-ch:hover { box-shadow: 0 0 0 1px var(--gold); }
+.next-l { display: flex; flex-direction: column; gap: var(--sp-1); }
+.next-k { font-size: var(--fs-xs); color: var(--gold-ink); }
+.next-t { font-family: var(--font-serif); font-size: calc(var(--read-size) * 1.02); color: var(--ink); font-weight: 650; }
+.next-ch .i { color: var(--gold-ink); width: var(--ic-l); height: var(--ic-l); }
+
+/* 떠 있는 동작 막대 */
+.actbar {
+  position: absolute; z-index: 20; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-3); border-radius: var(--r-m);
+  background: var(--pill-dark); color: var(--pill-ink); box-shadow: var(--shadow-3), inset 0 0 0 1px var(--leather-line); animation: bar-in var(--t) var(--ease);
+}
+@keyframes bar-in { from { opacity: 0; transform: translateX(-50%) translateY(8px); } }
+.act-ref { padding: 0 var(--sp-5) 0 var(--sp-5); font-family: var(--font-serif); font-weight: 700; color: var(--leather-gold); font-size: var(--fs-m); white-space: nowrap; }
+.act-div { width: 1px; height: 18px; background: color-mix(in srgb, var(--pill-ink) 20%, transparent); margin: 0 var(--sp-2); }
+.actbar .btn { color: var(--pill-ink); height: var(--h-m); }
+.actbar .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--pill-ink) 13%, transparent); color: var(--pill-ink); }
+
+/* 처음(자료 없음) */
+.welcome { font-family: var(--font-ui); text-align: center; padding: 12vh var(--sp-9); display: flex; flex-direction: column; align-items: center; gap: var(--sp-5); }
+.welcome-mark { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--accent-soft), transparent 70%); color: var(--accent);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px var(--page), 0 0 0 6px var(--gold-line); margin-bottom: var(--sp-7); }
+.welcome-mark .i { width: 30px; height: var(--h-m); }
+.welcome h1 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-2xl); color: var(--accent); }
+.welcome p { margin: 0 0 var(--sp-7); color: var(--muted); max-width: 30em; line-height: 1.7; }
+
+/* ── 크게 보기 ── */
+.doc-top { display: flex; align-items: center; gap: var(--sp-2); margin: calc(-1 * var(--sp-7)) calc(-1 * var(--sp-4)) var(--sp-10); font-family: var(--font-ui); font-size: var(--ui-size); }
+.doc-src { font-family: var(--font-serif); font-size: calc(var(--ui-size) * .9); font-weight: 600; color: var(--gold-ink); letter-spacing: .1em; }
+.doc-page .doc-title { font-family: var(--font-serif); color: var(--accent); font-size: calc(var(--read-size) * 1.7); font-weight: 650; line-height: 1.3; margin: var(--sp-3) 0 var(--sp-4); letter-spacing: var(--ls-title-l); }
+.doc-sub { font-family: var(--font-ui); font-size: var(--ui-size); color: var(--muted); margin: 0 0 var(--sp-9); }
+.doc-body { margin-top: var(--sp-9); }
+.doc-body .md-h { font-size: var(--fs-l); }
+
+/* ── 이동 판 ── */
+.pop-nav { width: min(820px, calc(100vw - 24px)); }
+.nav-pop { display: flex; flex-direction: column; max-height: min(640px, calc(100vh - 90px)); }
+.nav-fbox { display: flex; align-items: center; gap: var(--sp-5); height: var(--h-2xl); padding: 0 var(--sp-7); border-bottom: 1px solid var(--line); flex: none; }
+.nav-fbox .i { color: var(--muted); width: var(--ic-l); height: var(--ic-l); }
+.nav-filter { flex: 1; border: 0; outline: 0; background: transparent; font-size: var(--fs-base); }
+.nav-filter::placeholder { color: var(--faint); }
+.nav-body { display: grid; grid-template-columns: minmax(0, 1fr) 216px; min-height: 0; overflow: hidden; }
+.nav-books { display: grid; grid-template-columns: 1fr 1fr; overflow: auto; }
+.nav-col { padding: var(--sp-6) var(--sp-7) var(--sp-8); }
+.nav-col + .nav-col { border-left: 1px solid var(--line); }
+.nav-colh { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-serif); font-size: var(--fs-m); font-weight: 700; color: var(--accent); margin-bottom: var(--sp-2); }
+.nav-colh span { color: var(--faint); font-weight: 500; font-size: var(--fs-s); }
+.nav-g { margin-top: var(--sp-5); }
+.nav-gl { font-size: var(--fs-xs); color: var(--gold-ink); font-weight: 650; margin-bottom: var(--sp-2); }
+.nav-bks { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.bk { height: var(--h-s); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-s); background: transparent; font-size: var(--fs-m); color: var(--ink-2); transition: opacity var(--t-fast); }
+.bk:hover { background: var(--hover); color: var(--ink); }
+.bk.on { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.bk.dim { opacity: .25; }
+.nav-chs { border-left: 1px solid var(--line); padding: var(--sp-6) var(--sp-7) var(--sp-8); overflow: auto; }
+.chs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
+.chs button { height: var(--h-m); padding: 0; border: 0; border-radius: var(--r-s); background: transparent; box-shadow: inset 0 0 0 1px var(--gold-line); font-size: var(--fs-m); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.chs button:hover { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
+.chs button.on { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+
+/* ── 역본 고르기, 보기 판 ── */
+.pop-ver, .pop-view { padding: var(--sp-6) var(--sp-6) var(--sp-5); }
+.ver-pop { width: 340px; }
+.ver-list { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+.ver-list li { display: flex; align-items: center; gap: var(--sp-1); border-radius: var(--r-s); }
+.ver-list li:hover { background: var(--hover); }
+.ver-item { flex: 1; display: flex; align-items: center; gap: var(--sp-5); padding: var(--sp-4) var(--sp-4); cursor: pointer; min-width: 0; }
+.ver-t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ver-k { font-size: var(--fs-xs); color: var(--faint); }
+.view-pop { width: 380px; }
+
+/* 본문 머리가 좁을 때(칸을 여럿 열었거나 창이 좁을 때): 역본 이름과 검색어를 줄인다 */
+.versions { min-width: 0; flex: 0 1 auto; }
+@container bar (max-width: 460px) {
+  .hit-q { display: none; }
+  .bar .sep { display: none; }
+}
+
+/* 불러오는 중(ui/dom.ts 의 busy): 내용을 흐리고 위에 금빛 띠가 흐른다. 장, 절 연구, 검색, 모음 */
+.loading > * { opacity: .45; transition: opacity var(--t); }
+.loading::before {
+  content: ''; position: sticky; top: 0; z-index: 3; display: block; height: 2px; margin-bottom: calc(-1 * var(--sp-1));
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) 0 0 / 40% 100% no-repeat; animation: load-slide 1.1s var(--ease) infinite;
+}
+@keyframes load-slide { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+/* 키보드로 고른 절 */
+.v:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* 크게 보기의 글은 오른쪽 덩굴(안으로 약 150점)까지 비운다. */
+#view-bible .doc-page { padding-right: calc(32 * var(--u) + var(--sp-3)); }
