@@ -48,6 +48,7 @@ mark { background: var(--find); color: inherit; border-radius: var(--r-xs); padd
   font-size: var(--fs-m); font-weight: 500; white-space: nowrap; flex: none;
   transition: background var(--t-fast) var(--ease), color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
 }
+.btn-t { padding-top: var(--nudge); }
 .btn .i { width: var(--ic-m); height: var(--ic-m); }
 .btn:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
 .btn:active:not(:disabled) { background: var(--press); }
@@ -70,7 +71,7 @@ mark { background: var(--find); color: inherit; border-radius: var(--r-xs); padd
 .stepper { align-items: center; }
 .scale-v { min-width: 3.4em; text-align: center; font-size: var(--fs-s); font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .seg button {
-  flex: 1; height: var(--h-s); padding: 0 var(--sp-6); border: 0; border-radius: var(--r-s); background: transparent;
+  flex: 1; height: var(--h-s); padding: var(--nudge) var(--sp-6) 0; border: 0; border-radius: var(--r-s); background: transparent;
   color: var(--muted); font-size: var(--fs-s); font-weight: 500; white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-3); transition: background var(--t-fast), color var(--t-fast);
 }
@@ -82,7 +83,7 @@ mark { background: var(--find); color: inherit; border-radius: var(--r-xs); padd
 
 /* ── 칩, 알약, 개수 ── */
 .chip {
-  display: inline-flex; align-items: center; gap: var(--sp-3); height: var(--h-s); padding: 0 var(--sp-5); flex: none;
+  display: inline-flex; align-items: center; gap: var(--sp-3); height: var(--h-s); padding: var(--nudge) var(--sp-5) 0; flex: none;
   border-radius: var(--r-s); border: 1px solid var(--gold-line); background: var(--raised);
   font-size: var(--fs-s); color: var(--ink-2); white-space: nowrap; transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
 }
@@ -106,7 +107,7 @@ mark { background: var(--find); color: inherit; border-radius: var(--r-xs); padd
   border-radius: var(--r-m); background: var(--raised); border: 1px solid var(--gold-line);
   transition: border-color var(--t-fast), box-shadow var(--t-fast); cursor: text;
 }
-.field:focus-within { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: var(--fs-base); padding: 0; }
 .field input::placeholder, .input::placeholder, textarea::placeholder { color: var(--faint); }
 .field .i { color: var(--muted); width: var(--ic-m); height: var(--ic-m); }
@@ -117,7 +118,7 @@ mark { background: var(--find); color: inherit; border-radius: var(--r-xs); padd
   height: var(--h-l); padding: 0 var(--sp-5); border-radius: var(--r-s); border: 1px solid var(--gold-line); background: var(--raised); min-width: 0;
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
-.input:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .input.num { width: 6em; }
 .select {
   height: var(--h-m); padding: 0 var(--sp-11) 0 var(--sp-5); border-radius: var(--r-s); border: 1px solid var(--gold-line); background-color: var(--raised);
@@ -125,7 +126,7 @@ mark { background: var(--find); color: inherit; border-radius: var(--r-xs); padd
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position: calc(100% - 14px) 52%, calc(100% - 9.5px) 52%; background-size: 4.5px 4.5px; background-repeat: no-repeat;
 }
-.select:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 input[type='checkbox'] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; flex: none; }
 
 /* ── 스위치 ── */
@@ -147,6 +148,7 @@ input[type='checkbox'] { accent-color: var(--accent); width: 15px; height: 15px;
 .pop-foot { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
 .menu { padding: var(--sp-3); min-width: 200px; }
 .menu-i { display: flex; align-items: center; gap: var(--sp-5); width: 100%; height: var(--h-l); padding: 0 var(--sp-5); border: 0; border-radius: var(--r-s); background: transparent; text-align: left; color: var(--ink-2); }
+.menu-i > span { padding-top: var(--nudge); }
 .menu-i:hover { background: var(--hover); color: var(--ink); }
 .menu-i .i { width: var(--ic-m); height: var(--ic-m); color: var(--muted); }
 .menu-i.danger, .menu-i.danger .i { color: var(--bad); }
@@ -203,6 +205,9 @@ body:has(#view-bible:not([hidden]) .actbar) .toast { bottom: 80px; }
 .rows > * { position: relative; }
 .rows > * + *::before { content: ''; position: absolute; left: 8px; right: 8px; top: 0; height: 1px; background: var(--line); transition: opacity var(--t-fast); }
 .rows > :is(:hover, .on)::before, .rows > :is(:hover, .on) + *::before { opacity: 0; }
+
+/* ── 읽는 글 ── 낱말 가운데에서 줄을 바꾸지 않는다(한 줄보다 긴 낱말만 끊는다) */
+.cell .body, .cm-item-b, .cm-item-t, .entry, .dict, .vc-t, .peek-t, .note-verse-t, .it-body, .doc-title, .doc-body, .leaf-t, .leaf-body, .ti-t { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* ── 자료 본문(마크다운) ── */
 .md-h { font-family: var(--font-serif); font-size: var(--fs-l); font-weight: 700; margin: 1.1em 0 .4em; color: var(--accent); }

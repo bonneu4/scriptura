@@ -91,7 +91,7 @@ function sections(v: VerseView, anchor: number): Section[] {
   const dicts = v.mentions.filter(g => infoOf(g.id)?.kind === KIND.dictionary);
   const others = v.mentions.filter(g => !dicts.includes(g));
   return [
-    ...v.notes.map(g => commentarySection(g, anchor)),
+    ...v.notes.map(g => commentarySection(g, anchor, v.notes.length > 1)),
     ...v.xrefs.map(xrefSection),
     ...(v.versions.length ? [compareSection(v.versions)] : []),
     ...(v.original.length ? [originalSection(v.original, v.label)] : []),
@@ -107,22 +107,22 @@ function jumpChip(s: Section): HTMLElement {
   return b;
 }
 
-/** 성경 주석: 이 절을 다루는 문단(좁은 범위부터)과 그 책의 글(서론, 연구) */
-function commentarySection(g: NoteGroup, anchor: number): Section {
+/** 성경 주석: 이 절을 다루는 문단(좁은 범위부터)과 그 책의 글(서론, 연구). many = 주석이 여럿이라 칩에 자료 이름을 적는다 */
+function commentarySection(g: NoteGroup, anchor: number, many: boolean): Section {
   const c = card(g.title, 'comment', g.items.length || '', 'ic-cm');
-  if (g.items.length) c.body.append(...g.items.map((it, i) => paragraph(g, it, i > 0)));
+  if (g.items.length) c.body.append(...g.items.map((it, i) => paragraph(g, it, i === 0)));
   else c.body.append(el('p', 'muted small', T.study.noComment));
   if (g.intros.length) {
     c.body.append(h('div', 'cm-intros', ...g.intros.map(i =>
       btn({ icon: 'fileText', text: i.title, title: T.study.readBig, cls: 'sm ghost', onClick: () => void openIntro(g.id, split(anchor).book, i.part) }))));
   }
-  return { box: c.box, name: g.title, chip: kindName(KIND.commentary), count: g.items.length };
+  return { box: c.box, name: g.title, chip: many ? g.title : kindName(KIND.commentary), count: g.items.length };
 }
 
-/** 주석 문단 하나. clamp 면 앞 몇 줄만 보이고 펼치는 단추를 둔다(넘치지 않으면 단추를 거둔다) */
-function paragraph(g: NoteGroup, it: NoteItem, clamp: boolean): HTMLElement {
+/** 주석 문단 하나. 앞부분만 보이고 펼치는 단추를 둔다(넘치지 않으면 단추를 거둔다). 첫 문단은 더 길게 보인다 */
+function paragraph(g: NoteGroup, it: NoteItem, first: boolean): HTMLElement {
   const add = (q: string | null): AddReq => ({ kind: 'comment', id: g.id, note: it.id, quote: q });
-  const item = el('article', `cm-item${clamp ? ' clamp' : ''}`);
+  const item = el('article', `cm-item ${first ? 'fold' : 'clamp'}`);
   const head = h('div', 'cm-item-h', el('span', 'pill gold', it.label), it.title ? el('b', 'cm-item-t', it.title) : null, el('span', 'grow'),
     collectBtn(() => item, add),
     maximizeBtn(() => ({ title: it.title || it.label, source: g.title, sub: it.label, blocks: it.blocks, add }), true));
@@ -130,13 +130,17 @@ function paragraph(g: NoteGroup, it: NoteItem, clamp: boolean): HTMLElement {
   text.append(blocksFrag(it.blocks, link => nav.followLink(link, 'push')));
   item.append(head, text);
   if (it.author) item.append(el('div', 'byline', T.study.by(it.author)));
-  if (clamp) {
-    const more = el('button', 'more-link', T.study.expand);
-    const open = () => { item.classList.remove('clamp'); more.remove(); };
-    more.addEventListener('click', open);
-    item.append(more);
-    requestAnimationFrame(() => { if (text.scrollHeight <= text.clientHeight + 2) open(); });
-  }
+  const more = el('button', 'more-link', T.study.expand);
+  const open = () => { item.classList.remove('fold', 'clamp'); more.remove(); };
+  more.addEventListener('click', open);
+  text.after(more);
+  // 묶음을 접어 두었으면 잴 수 없으므로, 처음 보일 때 넘치는지 본다
+  const seen = new ResizeObserver(() => {
+    if (!text.clientHeight) return;
+    seen.disconnect();
+    if (text.scrollHeight <= text.clientHeight + 2) open();
+  });
+  seen.observe(text);
   return item;
 }
 

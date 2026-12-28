@@ -18,7 +18,7 @@
    모서리 그림 넷 사이를 두 줄(line-*.png, tools/vine-lines.mjs)로 잇는다. 줄 그림은 모서리 그림과 폭·높이, 가장자리가 같아야
    화면 픽셀에 똑같이 맞춰져 이음 자리에서 꺾이지 않는다. 상자도 .vine 과 같게 해(금빛이 이어지게) 빈 구간만 남기고 잘라 낸다 */
 #view-bible { container-type: size; }
-#bible-bar { border-bottom: 0; }
+#bible-bar { box-shadow: none; }
 #view-bible > * { --u: clamp(.34px, min(calc((100cqh - var(--bar-h)) / 1480), calc(100cqw / 1160)), .62px); }
 .vines { position: absolute; inset: var(--bar-h) 6px 0; z-index: 4; pointer-events: none; }
 .vine {
@@ -33,14 +33,16 @@
 .vl-l { mask: var(--line-l) left top calc(681 * var(--u)) / calc(442 * var(--u)) auto repeat-y; clip-path: inset(calc(680 * var(--u)) 50% calc(620 * var(--u)) 0); }
 .vl-r { mask: var(--line-r) right top calc(859 * var(--u)) / calc(458 * var(--u)) auto repeat-y; clip-path: inset(calc(858 * var(--u)) 0 calc(442 * var(--u)) 50%); }
 /* 스크롤한 글은 위아래 덩굴에 닿기 전에 옅어진다 */
-#bible-scroll { mask-image: linear-gradient(transparent calc(84 * var(--u)), black calc(84 * var(--u) + 32px), black calc(100% - 62 * var(--u) - 50px), transparent calc(100% - 62 * var(--u) - 4px)); }
+#bible-scroll { mask-image: linear-gradient(transparent calc(84 * var(--u) + var(--fade, 0px)), black calc(84 * var(--u) + 32px), black calc(100% - 62 * var(--u) - 50px), transparent calc(100% - 62 * var(--u) - 4px)); }
+/* 칸으로 견줄 때는 역본 이름 줄이 그 아래에 붙으므로, 이름 줄 위로 글이 비치지 않게 */
+#bible-scroll:has(.cols-head) { --fade: 32px; }
 
 /* ── 본문 ── */
 /* 왼쪽 여백은 절 번호 칸(세 자리, 글자 크기를 따라 넓어진다)이 덩굴 안쪽에 들도록:
-   덩굴이 안으로 뻗은 데까지(약 124점) + 세 자리 번호(글자 크기의 약 1.5배) + 번호와 본문 사이(22px, .vn 자리에서) */
+   덩굴이 안으로 뻗은 데까지(약 152점) + 세 자리 번호(글자 크기의 약 1.5배) + 번호와 본문 사이(22px, .vn 자리에서) */
 .reader {
   max-width: calc(var(--measure) * var(--read-size)); margin: 0 auto; box-sizing: content-box;
-  padding: calc(84 * var(--u) + 34px) calc(124 * var(--u) + var(--sp-4)) 160px calc(124 * var(--u) + var(--ui-size) * 1.5 + 22px);
+  padding: calc(84 * var(--u) + 34px) calc(152 * var(--u) + var(--sp-7)) 160px calc(152 * var(--u) + var(--ui-size) * 1.5 + 22px);
   font-family: var(--font-read); font-size: var(--read-size); line-height: var(--read-leading); color: var(--ink);
 }
 /* 장 머리: 화환으로 감싼 장 번호, 잎가지 구분선 */
@@ -74,7 +76,6 @@
   float: left; font-family: var(--font-serif); font-size: var(--fs-drop); line-height: 1; padding: var(--sp-2) var(--sp-3) 0 0; color: var(--accent); font-weight: 700; text-shadow: 1px 1px 0 var(--gold-line);
 }
 .cells { flex: 1; min-width: 0; }
-.cell .body { overflow-wrap: anywhere; }
 .v.sel { background: var(--mark); }
 .v.sel .vn { color: var(--accent); }
 .v.sel::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--mark-line); }
@@ -98,11 +99,11 @@
 .parallel .cell { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); align-items: baseline; }
 .parallel:not(.cols) .cell + .cell { margin-top: var(--sp-2); }
 .parallel .tag { font-family: var(--font-ui); font-size: calc(var(--ui-size) * .8); font-weight: 650; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: var(--sp-4); }
-/* 대조(칸으로). 머리 줄 여백은 .v와 맞춤 */
+/* 대조(칸으로). 머리 줄 여백은 .v와 맞춤. 스크롤한 글이 옅어지는 구간(#bible-scroll) 바로 아래에 붙는다 */
 .cols .cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp-11); }
 .cols .cell { display: block; }
 .cols-head {
-  position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp-11);
+  position: sticky; top: calc(84 * var(--u) + 32px); z-index: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp-11);
   margin: 0 calc(-1 * var(--sp-7)); padding: var(--sp-4) var(--sp-7); background: var(--page); border-bottom: 1px solid var(--line-2);
   font-family: var(--font-ui); font-size: calc(var(--ui-size) * .88); font-weight: 650; color: var(--muted);
 }
@@ -187,13 +188,13 @@
 .nav-g { margin-top: var(--sp-5); }
 .nav-gl { font-size: var(--fs-xs); color: var(--gold-ink); font-weight: 650; margin-bottom: var(--sp-2); }
 .nav-bks { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
-.bk { height: var(--h-s); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-s); background: transparent; font-size: var(--fs-m); color: var(--ink-2); transition: opacity var(--t-fast); }
+.bk { height: var(--h-s); padding: var(--nudge) var(--sp-4) 0; border: 0; border-radius: var(--r-s); background: transparent; font-size: var(--fs-m); color: var(--ink-2); transition: opacity var(--t-fast); }
 .bk:hover { background: var(--hover); color: var(--ink); }
 .bk.on { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
 .bk.dim { opacity: .25; }
 .nav-chs { border-left: 1px solid var(--line); padding: var(--sp-6) var(--sp-7) var(--sp-8); overflow: auto; }
 .chs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
-.chs button { height: var(--h-m); padding: 0; border: 0; border-radius: var(--r-s); background: transparent; box-shadow: inset 0 0 0 1px var(--gold-line); font-size: var(--fs-m); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.chs button { height: var(--h-m); padding: var(--nudge) 0 0; border: 0; border-radius: var(--r-s); background: transparent; box-shadow: inset 0 0 0 1px var(--gold-line); font-size: var(--fs-m); font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .chs button:hover { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
 .chs button.on { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
 

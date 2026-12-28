@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { prepare, T } from './e2e/app.mjs';
 import { finish, ok } from './e2e/report.mjs';
 
-const STORIES = ['speed', 'notes', 'english', 'fetch'];
+const STORIES = ['speed', 'notes', 'english', 'fetch', 'align'];
 
 const trouble = prepare();
 if (trouble) {

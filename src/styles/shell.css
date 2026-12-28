@@ -59,13 +59,13 @@ body.resizing * { cursor: col-resize !important; }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-4px); } }
 .cmd-mini { display: none; }
 
-/* ── 작업 화면 ── */
+/* ── 작업 화면 ── 머리 줄의 아래 선은 테두리가 아니라 안쪽 그림자다(테두리면 안쪽이 홀수 높이가 되어 단추가 반 픽셀에 놓인다) */
 .main { grid-area: main; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--page); position: relative; }
 .view { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
 .bar {
   container: bar / inline-size;
   height: var(--bar-h); flex: none; display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-6);
-  background: var(--page); position: relative; z-index: 5; user-select: none; border-bottom: 1px solid var(--gold-line);
+  background: var(--page); position: relative; z-index: 5; user-select: none; box-shadow: inset 0 -1px 0 var(--gold-line);
 }
 .bar .sep { width: 1px; height: var(--h-2xs); background: var(--line); margin: 0 var(--sp-3); flex: none; }
 .bar-title { display: inline-flex; align-items: center; gap: var(--sp-4); font-family: var(--font-serif); font-size: var(--fs-l); font-weight: 700; padding: 0 var(--sp-3) 0 var(--sp-2); letter-spacing: var(--ls-title); white-space: nowrap; }
@@ -82,8 +82,9 @@ button.crumb:hover { background: var(--hover); color: var(--ink); }
 /* 칸 머리 줄: 화면 머리(.bar)와 높이가 같다 */
 .colhead, .p-top {
   height: var(--bar-h); flex: none; display: flex; align-items: center; gap: var(--sp-1); padding: 0 var(--sp-4) 0 var(--sp-6);
-  border-bottom: 1px solid var(--gold-line); user-select: none;
+  box-shadow: inset 0 -1px 0 var(--gold-line); user-select: none;
 }
+.p-top { padding-left: var(--sp-8); }
 .colhead .btn, .p-top > .btn { color: var(--muted); }
 
 /* ── 검색 칸 ── */

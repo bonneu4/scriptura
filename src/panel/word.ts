@@ -27,7 +27,7 @@ function drawWord(wp: WordPlace) {
   }
   const body = frame({ tab: 'word', title: t.w || t.alt || '', sub: `${wp.label} · ${titleOf(wp.id)}`, titleLang: e => { langOf(e, wp.id); e.classList.add('p-title-w'); }, actions });
   if (!t.w) body.append(el('p', 'notice', T.study.altOnlyNote));
-  body.append(h('section', 'card', h('div', 'card-body pad-top', wordInfo(wp))));
+  body.append(h('section', 'card', h('div', 'card-body', wordInfo(wp))));
   if (!t.strong) {
     body.append(el('p', 'muted small pad', T.study.noStrong));
     return;

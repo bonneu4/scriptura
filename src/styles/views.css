@@ -7,7 +7,7 @@
 .list-count { font-size: var(--fs-xs); color: var(--muted); padding: 0 var(--sp-2); }
 .tag-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .tag-row:empty { display: none; }
-.tag-row .chip { height: var(--h-xs); padding: 0 var(--sp-4); font-size: var(--fs-xs); }
+.tag-row .chip { height: var(--h-xs); padding: var(--nudge) var(--sp-4) 0; font-size: var(--fs-xs); }
 .list-items { flex: 1; min-height: 0; overflow: auto; padding: var(--sp-4) var(--sp-4) var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-1); }
 .list-col > .more-btn { margin: 0 var(--sp-4) var(--sp-5); width: calc(100% - 16px); }
 .li { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-5) var(--sp-6); border: 0; border-radius: var(--r-s); background: transparent; text-align: left; flex: none; }
@@ -96,6 +96,8 @@
 .res-group { display: flex; align-items: baseline; gap: var(--sp-5); margin: var(--sp-8) 0 var(--sp-2); font-family: var(--font-serif); font-weight: 700; color: var(--accent); }
 
 /* ── 모음 ── */
+/* 입력 칸과 나란한 단추는 칸과 높이가 같다 */
+:is(.adder, .import-path, .inline-form) > .btn { height: var(--h-l); }
 .adder { display: flex; gap: var(--sp-4); }
 .adder .field { flex: 1; }
 .items { display: flex; flex-direction: column; gap: var(--sp-5); margin-top: var(--sp-9); }
@@ -132,7 +134,7 @@ body.dragging-item { cursor: grabbing; user-select: none; }
 .drop-line { height: 3px; border-radius: var(--r-xs); background: var(--accent); margin: calc(-1 * var(--sp-3)) var(--sp-10); }
 
 /* ── 서재: 책장 → 책 목차 → 열람실 ── */
-.shelf-find { width: 260px; height: var(--h-l); margin-right: var(--sp-3); }
+.shelf-find { width: 260px; height: var(--h-s); margin-right: var(--sp-3); }
 .room { padding: var(--sp-11) var(--sp-14) var(--sp-14); display: flex; flex-direction: column; gap: var(--sp-11); }
 .room .sec-h { margin: 0 0 var(--sp-7); }
 .sec-h em { font: 500 .8em var(--font-ui); font-style: normal; color: var(--muted); letter-spacing: 0; }
@@ -141,9 +143,6 @@ body.dragging-item { cursor: grabbing; user-select: none; }
 .rcard { position: relative; display: flex; align-items: center; gap: var(--sp-7); padding: var(--sp-6) var(--sp-7); border: 0; border-radius: var(--r-xs); text-align: left;
   background: var(--raised); box-shadow: 0 0 0 1px var(--gold-line); color: var(--ink); transition: box-shadow var(--t-fast); }
 .rcard:hover { box-shadow: 0 0 0 1px var(--gold); }
-.rcard::before, .rcard::after { content: ''; position: absolute; width: 10px; height: 10px; border: 1.5px solid var(--gold); pointer-events: none; }
-.rcard::before { top: -3px; left: -3px; border-right: 0; border-bottom: 0; }
-.rcard::after { bottom: -3px; right: -3px; border-left: 0; border-top: 0; }
 .r-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .r-book { font-size: var(--fs-xs); color: var(--muted); }
 .r-item { font-family: var(--font-serif); font-weight: 700; font-size: var(--fs-l); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -205,6 +204,7 @@ button.cover:hover { transform: translateY(-3px); }
   outline: 1px solid var(--cover-frame-2); outline-offset: -4px; border-radius: var(--r-xs); }
 .c-orn { width: 26px; height: 10px; flex: none; background: currentColor; opacity: .75; mask: var(--orn-diamond) center / contain no-repeat; }
 .c-t { margin-top: auto; font-family: var(--font-serif); font-weight: 700; font-size: var(--fs-m); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; text-shadow: var(--cover-text-shadow); }
+.c-t.long { font-size: var(--fs-xs); }
 .c-n { margin-top: auto; font-size: var(--fs-2xs); opacity: .75; font-variant-numeric: tabular-nums; }
 .cover.reading::after { content: ''; position: absolute; top: -2px; right: 14px; width: 10px; height: 30px; background: linear-gradient(var(--gold-2), var(--gold));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
@@ -248,7 +248,7 @@ button.cover:hover { transform: translateY(-3px); }
 .ti-mark { color: var(--gold-ink); align-self: center; display: grid; }
 .ti .i, .ri .i { width: var(--ic-s); height: var(--ic-s); }
 .ti-note { color: var(--accent); align-self: center; flex: none; }
-.toc > .more-btn { align-self: center; width: auto; padding: 0 var(--sp-9); }
+.toc > .more-btn { align-self: center; width: auto; padding: var(--nudge) var(--sp-9) 0; }
 .toc .list-count:empty { display: none; }
 
 /* 열람실 */

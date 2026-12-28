@@ -36,6 +36,9 @@
   /* 단추·입력 칸 높이 */
   --h-2xs: 20px; --h-xs: 24px; --h-s: 28px; --h-m: 32px; --h-l: 36px; --h-xl: 42px; --h-2xl: 48px;
 
+  /* Pretendard 한글은 줄 안에서 조금 위에 앉는다. 높이를 정한 단추의 글자를 이만큼 내려 가운데에 둔다(tools/e2e/align.mjs 가 잰다) */
+  --nudge: 1px;
+
   --ease: cubic-bezier(.2, .7, .2, 1);
   --t-fast: 120ms;
   --t: 180ms;

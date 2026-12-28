@@ -74,8 +74,8 @@ npm run build                # 화면 타입 검사와 빌드
 npm run tauri dev            # 앱 실행
 npm run tauri build          # 설치 파일 만들기(자료 없이)
 npm run installer            # 자료(data\*.scriptura)를 넣은 설치 파일. 처음 열 때 서가가 비어 있으면 그 자료로 채운다
-node tools/e2e.mjs           # 실제 앱 시험: npx tauri build --debug --no-bundle 뒤에. 빠르기와 세 밝기 화면, 노트를 잃지 않는가, 영어 화면, 자료 받기
-node tools/e2e.mjs notes     # 고른 이야기만(speed, notes, english, fetch)
+node tools/e2e.mjs           # 실제 앱 시험: npx tauri build --debug --no-bundle 뒤에. 빠르기와 세 밝기 화면, 노트를 잃지 않는가, 영어 화면, 자료 받기, 단추 정렬
+node tools/e2e.mjs notes     # 고른 이야기만(speed, notes, english, fetch, align)
 node tools/version.mjs <판>  # 판 번호를 모든 곳에 같게
 ```
 
