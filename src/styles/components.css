@@ -137,7 +137,7 @@ input[type='checkbox'] { accent-color: var(--accent); width: 15px; height: 15px;
 
 /* ── 팝오버, 메뉴 ── */
 .popover {
-  position: fixed; z-index: 50; background: var(--raised); border-radius: var(--r-l); box-shadow: var(--shadow-3);
+  position: fixed; z-index: 50; background: var(--raised); border-radius: var(--r-m); box-shadow: var(--shadow-3);
   overflow: auto; animation: pop-in var(--t) var(--ease);
 }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
